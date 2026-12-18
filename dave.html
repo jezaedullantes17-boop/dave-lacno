@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO: DAVE LACNO</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+
+            /* PINK + BLUE BACKGROUND */
+            background:
+                radial-gradient(circle at 10% 10%, #ff8fcf 0%, transparent 30%),
+                radial-gradient(circle at 90% 90%, #65d9ff 0%, transparent 30%),
+                linear-gradient(135deg, #ff4fa3, #9b5de5, #2196f3);
+
+            color: white;
+            padding: 50px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* ================= TITLE ================= */
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 55px;
+            font-weight: 900;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+
+            color: white;
+
+            text-shadow:
+                0 0 10px #ff4fa3,
+                0 0 25px #ff4fa3,
+                0 0 40px #2196f3;
+        }
+
+        .header p {
+            margin-top: 12px;
+            font-size: 17px;
+            letter-spacing: 2px;
+            color: #ffffff;
+        }
+
+        /* ================= GALLERY ================= */
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        /* ================= CARD ================= */
+
+        .card {
+            position: relative;
+            height: 330px;
+            overflow: hidden;
+
+            border-radius: 22px;
+
+            background: rgba(255, 255, 255, 0.18);
+
+            border: 2px solid rgba(255, 255, 255, 0.55);
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.25),
+                0 0 20px rgba(255, 255, 255, 0.15);
+
+            transition: all 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+
+            border-color: white;
+
+            box-shadow:
+                0 20px 45px rgba(0, 0, 0, 0.35),
+                0 0 25px #ff69b4,
+                0 0 25px #00cfff;
+        }
+
+        /* ================= IMAGE ================= */
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+
+            display: block;
+
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.08);
+        }
+
+        /* ================= VIDEO ================= */
+
+        .card video {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            background: black;
+        }
+
+        /* ================= DARK OVERLAY ================= */
+
+        .card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            background: linear-gradient(
+                to top,
+                rgba(0, 0, 0, 0.85),
+                transparent 60%
+            );
+
+            pointer-events: none;
+        }
+
+        /* ================= TEXT ================= */
+
+        .info {
+            position: absolute;
+            z-index: 2;
+
+            left: 0;
+            bottom: 0;
+
+            width: 100%;
+
+            padding: 25px;
+        }
+
+        .info h2 {
+            font-size: 27px;
+            margin-bottom: 5px;
+
+            text-shadow: 0 0 10px #ff69b4;
+        }
+
+        .info p {
+            font-size: 14px;
+            color: #dffaff;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+
+            font-size: 14px;
+            letter-spacing: 2px;
+
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* ================= MUSIC BUTTON ================= */
+
+        #musicButton {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+
+            padding: 13px 22px;
+
+            border: 2px solid white;
+            border-radius: 30px;
+
+            background: linear-gradient(
+                135deg,
+                #ff4fa3,
+                #2196f3
+            );
+
+            color: white;
+
+            font-size: 15px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 0 15px #ff69b4,
+                0 0 15px #00cfff;
+
+            transition: 0.3s;
+
+            z-index: 10;
+        }
+
+        #musicButton:hover {
+            transform: scale(1.08);
+
+            box-shadow:
+                0 0 25px #ff69b4,
+                0 0 25px #00cfff;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 35px 15px;
+            }
+
+            .header h1 {
+                font-size: 34px;
+                letter-spacing: 2px;
+            }
+
+            .header p {
+                font-size: 14px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                height: 280px;
+            }
+
+            #musicButton {
+                bottom: 15px;
+                right: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- TITLE -->
+        <div class="header">
+            <h1>The Best Duo Ever</h1>
+            <p>From: Zai &nbsp;&nbsp; To: My Dave Lacno</p>
+        </div>
+
+
+        <!-- 4 TEMPLATES -->
+        <div class="gallery">
+
+            <!-- PICTURE 1 -->
+            <div class="card">
+
+                <img
+                    src="quality_restoration_20261120131005985.jpg"
+                    alt="Jungler 1"
+                >
+
+                <div class="info">
+                  
+                </div>
+
+            </div>
+
+
+            <!-- PICTURE 2 -->
+            <div class="card">
+
+                <img
+                    src="Screenshot_2026-11-17-10-26-44-06_22e4250240c136c826b8a3b1264b092d.jpg"
+                    alt="Jungler 2"
+                >
+
+                <div class="info">
+                 
+                </div>
+
+            </div>
+
+
+             <!-- PICTURE 3-->
+            <div class="card">
+
+                <img
+                    src="Dreamy Crystal STAR Hero Cards.png"
+                    alt="Jungler 4"
+                >
+
+                <div class="info">
+                
+                  
+                </div>
+
+            </div>
+
+
+            <!-- PICTURE 4 -->
+            <div class="card">
+
+                <img
+                    src="1000092641.jpg"
+                    alt="Jungler 4"
+                >
+
+                <div class="info">
+                 
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <div class="footer">
+            ✦ ILOVEYOU MYBEE ✦
+        </div>
+
+    </div>
+
+
+    <!-- ================= BACKGROUND MUSIC ================= -->
+
+    <audio id="bgMusic" loop>
+        <source src="1000092647.mp4" type="audio/mpeg">
+    </audio>
+
+    <button id="musicButton" onclick="toggleMusic()">
+        🎵 Play Music
+    </button>
+
+
+    <!-- ================= MUSIC SCRIPT ================= -->
+
+    <script>
+
+        const music = document.getElementById("bgMusic");
+        const button = document.getElementById("musicButton");
+
+        function toggleMusic() {
+
+            if (music.paused) {
+
+                music.play();
+
+                button.innerHTML = "🔊 Music On";
+
+            } else {
+
+                music.pause();
+
+                button.innerHTML = "🔇 Music Off";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
